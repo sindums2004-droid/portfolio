@@ -1,0 +1,50 @@
+.custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1), height 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+
+.custom-cursor-glow {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--primary);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.25);
+}
+
+/* Hover States */
+.custom-cursor-dot.hovered {
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent);
+}
+
+.custom-cursor-glow.hovered {
+  width: 60px;
+  height: 60px;
+  border-color: var(--accent);
+  background-color: rgba(139, 92, 246, 0.12);
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.5);
+}
+
+/* Hide on mobile/touch screens via CSS media queries as backup */
+@media (max-width: 1024px) {
+  .custom-cursor-dot,
+  .custom-cursor-glow {
+    display: none !important;
+  }
+}
